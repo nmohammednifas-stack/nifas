@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohamed Nifas | Cybersecurity Expert & Full Stack Developer Portfolio</title>
+    <meta name="description" content="Professional portfolio of Mohamed Nifas - Cybersecurity Trainer, Ethical Hacker, MERN Stack Developer & AI Enthusiast. Featuring advanced cyber aesthetics, interactive hacking terminal, and security operations theme.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome 6.4.0 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-bs-spy="scroll" data-bs-target="#cyberNavbar" data-bs-offset="100">
+
+    <!-- Audio toggle (ambient sound or typing sound effects option) -->
+    <div class="audio-control-panel d-none d-md-flex">
+        <button id="soundToggle" class="btn btn-cyber-sm" title="Toggle Terminal Sounds">
+            <i class="fas fa-volume-mute"></i> SOUND: OFF
+        </button>
+    </div>
+
+    <!-- PRELOADER -->
+    <div id="preloader" class="cyber-preloader">
+        <div class="preloader-content text-center">
+            <div class="glitch-title mb-3" data-text="INITIALIZING SYSTEM">INITIALIZING SYSTEM</div>
+            <div class="cyber-loading-bar-wrapper mb-4">
+                <div class="cyber-loading-bar"></div>
+            </div>
+            <div id="preloader-log" class="preloader-terminal-log text-start font-monospace">
+                <!-- Log entries will be added dynamically by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- SCANLINES / HUD OVERLAY -->
+    <div class="scanlines"></div>
+    <div class="cyber-grid-overlay"></div>
+
+    <!-- NAVIGATION BAR -->
+    <nav id="cyberNavbar" class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand font-orbitron" href="#home">
+                <span class="neon-blue-text">&lt;</span>M<span class="neon-green-text">.</span>NIFAS<span class="neon-blue-text"> /&gt;</span>
+            </a>
+            <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 font-orbitron">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home"><i class="fas fa-terminal me-1"></i> HOME</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about"><i class="fas fa-user-shield me-1"></i> ABOUT</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#skills"><i class="fas fa-code-branch me-1"></i> SKILLS</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#experience"><i class="fas fa-history me-1"></i> EXPERIENCE</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#projects"><i class="fas fa-project-diagram me-1"></i> PROJECTS</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact"><i class="fas fa-envelope-open-text me-1"></i> CONTACT</a>
+                    </li>
+                </ul>
+                <div class="d-none d-lg-block ms-3">
+                    <span class="badge border border-success text-success bg-transparent py-2 px-3 status-badge">
+                        <span class="pulse-dot me-2 bg-success"></span>SYS: ONLINE
+                    </span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero-section min-vh-100 position-relative d-flex align-items-center">
+        <!-- Canvas for Matrix rain effect -->
+        <canvas id="matrixCanvas" class="position-absolute top-0 start-0 w-100 h-100"></canvas>
+        
+        <div class="container position-relative z-2">
+            <div class="row align-items-center gy-5">
+                <!-- Title, details, text animations -->
+                <div class="col-lg-6">
+                    <div class="hero-card cyber-card text-start py-5 px-4 rounded shadow-lg">
+                        <div class="hud-marker top-left"></div>
+                        <div class="hud-marker top-right"></div>
+                        <div class="hud-marker bottom-left"></div>
+                        <div class="hud-marker bottom-right"></div>
+                        
+                        <div class="cyber-badge font-orbitron mb-3">SECURE CHANNEL OPENED</div>
+                        <h1 class="hero-name font-orbitron text-white text-uppercase glitch-title" data-text="Mohamed Nifas">
+                            Mohamed Nifas
+                        </h1>
+                        
+                        <div class="hero-subtitle font-orbitron mb-4">
+                            <span class="neon-green-text">&gt; </span>
+                            <span id="typewriter" class="neon-blue-text text-glow"></span>
+                            <span class="cursor-blink">|</span>
+                        </div>
+                        
+                        <p class="hero-desc text-gray font-poppins mb-4">
+                            Cybersecurity Trainer at Livewire, specializing in ethical hacking, network defenses, MERN stack full-stack engineering, and AI integrations. Training the next generation of security researchers.
+                        </p>
+                        
+                        <div class="d-flex flex-wrap gap-3 mb-4">
+                            <a href="#contact" class="btn btn-cyber-primary">
+                                <span class="btn-text"><i class="fas fa-key me-2"></i> CONTACT ME</span>
+                            </a>
+                            <!-- Using mock CV download linking to a terminal trigger or a hash -->
+                            <a href="#about" id="downloadCvBtn" class="btn btn-cyber-secondary">
+                                <span class="btn-text"><i class="fas fa-download me-2"></i> RECON REPORT (CV)</span>
+                            </a>
+                        </div>
+                        
+                        <div class="hero-socials d-flex gap-3">
+                            <a href="https://linkedin.com" target="_blank" class="social-icon-btn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="https://github.com" target="_blank" class="social-icon-btn" title="GitHub"><i class="fab fa-github"></i></a>
+                            <a href="mailto:nifas@example.com" class="social-icon-btn" title="Email"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Interactive Terminal -->
+                <div class="col-lg-6">
+                    <div class="terminal-container shadow-2xl">
+                        <div class="terminal-header d-flex justify-content-between align-items-center px-3 py-2 bg-secondary-dark font-orbitron border-bottom border-secondary">
+                            <div class="d-flex gap-2">
+                                <span class="dot-btn bg-danger"></span>
+                                <span class="dot-btn bg-warning"></span>
+                                <span class="dot-btn bg-success"></span>
+                            </div>
+                            <span class="terminal-title text-muted small"><i class="fas fa-terminal me-2"></i>root@nifas-sec:~</span>
+                            <span class="terminal-badge small bg-dark-cyan text-cyan">SH: 2.4</span>
+                        </div>
+                        <div class="terminal-body font-monospace p-3 overflow-y-auto" id="terminalBody">
+                            <div class="terminal-output">
+                                <p class="text-secondary-cyan">// SECURITY INTERACTIVE PORTAL v1.0.4</p>
+                                <p class="text-secondary-cyan">// Type 'help' to see active diagnostic commands.</p>
+                                <p>&nbsp;</p>
+                            </div>
+                            <div class="terminal-input-line d-flex align-items-center">
+                                <span class="text-success me-2 font-bold">nifas-guest$</span>
+                                <input type="text" id="terminalInput" class="bg-transparent border-0 text-white outline-none w-100 flex-grow-1" autocomplete="off" autofocus placeholder="Type command here...">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="scroll-down-hud position-absolute bottom-3 start-50 translate-middle-x text-center z-2">
+            <a href="#about" class="text-decoration-none">
+                <p class="font-orbitron small text-glow mb-1 neon-blue-text">DESCEND SECTION</p>
+                <div class="hud-scroll-arrow">
+                    <i class="fas fa-chevron-down text-glow neon-green-text"></i>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="section-padding py-6 border-bottom border-dark-slate">
+        <div class="container">
+            <div class="section-header text-center mb-5">
+                <span class="cyber-pre-title font-orbitron text-glow neon-blue-text">// SCANNING SUBJECT OBJECTIVE</span>
+                <h2 class="section-title font-orbitron text-white glitch-title mt-2" data-text="01. IDENTITY RECORD">01. IDENTITY RECORD</h2>
+                <div class="cyber-divider-line mx-auto"></div>
+            </div>
+            
+            <div class="row align-items-center gy-5">
+                <!-- Avatar / Cyber Tech Art -->
+                <div class="col-lg-5 text-center">
+                    <div class="cyber-avatar-wrapper mx-auto">
+                        <div class="scanner-line"></div>
+                        <div class="avatar-ring ring-outer animate-spin-slow"></div>
+                        <div class="avatar-ring ring-inner animate-spin-reverse"></div>
+                        <!-- Generating a cyber aesthetic grid portrait mockup -->
+                        <div class="avatar-img-container rounded-circle d-flex align-items-center justify-content-center">
+                            <i class="fas fa-user-shield fa-5x neon-green-text"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Profile / Biography -->
+                <div class="col-lg-7">
+                    <div class="cyber-card p-4">
+                        <div class="hud-marker top-left"></div>
+                        <div class="hud-marker top-right"></div>
+                        <div class="hud-marker bottom-left"></div>
+                        <div class="hud-marker bottom-right"></div>
+                        
+                        <h3 class="font-orbitron text-white mb-3">MOHAMED NIFAS</h3>
+                        <h6 class="font-orbitron neon-green-text mb-4">// B.Sc (Computer Science) – TBML College</h6>
+                        
+                        <p class="font-poppins text-gray mb-4">
+                            "I am Mohamed Nifas, a Cybersecurity Trainer at Livewire with expertise in Ethical Hacking, Cybersecurity, Artificial Intelligence, and Full Stack MERN Development. I enjoy building secure applications, training future cybersecurity professionals, and developing innovative technology solutions."
+                        </p>
+                        
+                        <div class="row gy-3">
+                            <div class="col-sm-6">
+                                <div class="stat-indicator p-3 border-left border-neon-cyan bg-slate-900">
+                                    <div class="font-orbitron text-white small">DESIGNATION</div>
+                                    <div class="font-poppins neon-blue-text text-glow">Cybersecurity Trainer</div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="stat-indicator p-3 border-left border-neon-green bg-slate-900">
+                                    <div class="font-orbitron text-white small">QUALIFICATION</div>
+                                    <div class="font-poppins neon-green-text text-glow">B.Sc Computer Science</div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="stat-indicator p-3 border-left border-neon-purple bg-slate-900">
+                                    <div class="font-orbitron text-white small">AFFILIATION</div>
+                                    <div class="font-poppins purple-text text-glow">Livewire Training Org</div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="stat-indicator p-3 border-left border-neon-cyan bg-slate-900">
+                                    <div class="font-orbitron text-white small">FOCUS AREA</div>
+                                    <div class="font-poppins neon-blue-text text-glow">Defensive Security / MERN Stack</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="section-padding py-6 border-bottom border-dark-slate">
+        <div class="container">
+            <div class="section-header text-center mb-5">
+                <span class="cyber-pre-title font-orbitron text-glow neon-green-text">// DIAGNOSTICS: STACK ASSESSMENT</span>
+                <h2 class="section-title font-orbitron text-white glitch-title mt-2" data-text="02. SKILLS ARCHITECTURE">02. SKILLS ARCHITECTURE</h2>
+                <div class="cyber-divider-line mx-auto"></div>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Skill Category: Cybersecurity -->
+                <div class="col-md-6 col-xl-3">
+                    <div class="cyber-card h-100 p-4 hover-lift">
+                        <div class="hud-marker top-left"></div>
+                        <div class="hud-marker top-right"></div>
+                        <div class="hud-marker bottom-left"></div>
+                        <div class="hud-marker bottom-right"></div>
+                        
+                        <div class="skills-card-header d-flex align-items-center gap-3 mb-4">
+                            <div class="icon-circle border border-danger text-danger">
+                                <i class="fas fa-shield-halved"></i>
+                            </div>
+                            <h4 class="font-orbitron text-white m-0 small">CYBERSECURITY</h4>
+                        </div>
+                        
+                        <div class="skills-progress-list">
+                            <div class="skill-item mb-3">
+                                <div class="d-flex justify-on-between mb-1 font-orbitron text-gray extra-small">
+                                    <span>Ethical Hacking</span>
+                                    <span class="neon-green-text">95%</span>
+                                </div>
+                                <div class="progress cyber-progress bg-slate-800">
+                                    <div class="progress-bar bg-neon-green" role="progressbar" data-width="95%" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="skill-item mb-3">
+                                <div class="d-flex justify-on-between mb-1 font-orbitron text-gray extra-small">
+                                    <span>Penetration Testing</span>
+                                    <span class="neon-green-text">90%</span>
+                                </div>
+                                <div class="progress cyber-progress bg-slate-800">
+                                    <div class="progress-bar bg-neon-green" role="progressbar" data-width="90%" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="skill-item mb-3">
+                                <div class="d-flex justify-on-between mb-1 font-orbitron text-gray extra-small">
+                                    <span>Network Security</span>
+                                    <span class="neon-green-text">92%</span>
+                                </div>
+                                <div class="progress cyber-progress bg-slate-800">
+                                    <div class="progress-bar bg-neon-green" role="progressbar" data-width="92%" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="skill-item mb-3">
+                                <div class="d-flex justify-on-between mb-1 font-orbitron text-gray extra-small">
+                                    <span>Web Application Security</span>
+                                    <span class="neon-green-text">88%</span>
+                                </div>
+                                <div class="progress cyber-progress bg-slate-800">
+                                    <div class="progress-bar bg-neon-green" role="progressbar" data-width="88%" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="skill-item mb-3">
+                                <div class="d-flex justify-on-between mb-1 font-orbitron text-gray extra-small">
+                                    <span>Vulnerability Assessment</span>
+                                    <span class="neon-green-text">90%</span>
+                                </div>
+                                <div class="progress cyber-progress bg-slate-800">
+                                    <div class="progress-bar bg-neon-green" role="progressbar" data-width="90%" style="width: 0%"></div>
+                                </div>
+                            </div>
+
+                            <div class="skill-item">
+                                <div class="d-flex justify-on-between mb-1 font-orbitron text-gray extra-small">
+                                    <span>Digital Forensics</span>
+                                    <span class="neon-green-text">80%</span>
+                                </div>
+                                <div class="progress cyber-progress bg-slate-800">
+                                    <div class="progress-bar bg-neon-green" role="progressbar" data-width="80%" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill Category: MERN Stack -->
+                <div class="col-md-6 col-xl-3">
+                    <div class="cyber-card h-100 p-4 hover-lift">
+                        <div class="hud-marker top-left"></div>
+                        <div class="hud-marker top-right"></div>
+                        <div class="hud-marker bottom-left"></div>
+                        <div class="hud-marker bottom-right"></div>
+                        
+                        <div class="skills-card-header d-flex align-items-center gap-3 mb-4">
+                            <div class="icon-circle border border-cyan text-cyan">
+                                <i class="fab fa-react"></i>
+                            </div>
+                            <h4 class="font-orbitron text-white m-0 small">MERN STACK</h4>
+                        </div>
+                        
+                        <div class="skills-progress-list">
+                            <div class="skill-item mb-3">
+                                <div class="d-flex justify-on-between mb-1 font-orbitron text-gray extra-small">
+                                    <span>MongoDB</span>
+                                    <span class="neon-blue-text">87%</span>
+                                </div>
+                                <div class="progress cyber-progress bg-slate-800">
+                                    <div class="progress-bar bg-neon-blue" role="progressbar" data-width="87%" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="skill-item mb-3">
+                                <div class="d-flex justify-on-between mb-1 font-orbitron text-gray extra-small">
+                                    <span>Express.js</span>
+                                    <span class="neon-blue-text">85%</span>
+                                </div>
+                                <div class="progress cyber-progress bg-slate-800">
+                                    <div class="progress-bar bg-neon-blue" role="progressbar" data-width="85%" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="skill-item mb-3">
+                                <div class="d-flex justify-on-between mb-1 font-orbitron text-gray extra-small">
+                                    <span>React.js</span>
+                                    <span class="neon-blue-text">90%</span>
+                                </div>
+                                <div class="progress cyber-progress bg-slate-800">
+                                    <div class="progress-bar bg-neon-blue" role="progressbar" data-width="90%" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="skill-item">
+                                <div class="d-flex justify-on-between mb-1 font-orbitron text-gray extra-small">
+                                    <span>Node.js</span>
+                                    <span class="neon-blue-text">88%</span>
+                                </div>
+                                <div class="progress cyber-progress bg-slate-800">
+                                    <div class="progress-bar bg-neon-blue" role="progressbar" data-width="88%" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill Category: Programming -->
+                <div class="col-md-6 col-xl-3">
+                    <div class="cyber-card h-100 p-4 hover-lift">
+                        <div class="hud-marker top-left"></div>
+                        <div class="hud-marker top-right"></div>
+                        <div class="hud-marker bottom-left"></div>
+                        <div class="hud-marker bottom-right"></div>
+                        
+                        <div class="skills-card-header d-flex align-items-center gap-3 mb-4">
+                            <div class="icon-circle border border-purple text-purple">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <h4 class="font-orbitron text-white m-0 small">PROGRAMMING</h4>
+                        </div>
+                        
+                        <div class="skills-progress-list">
+                            <div class="skill-item mb-3">
+                                <div class="d-flex justify-on-between mb-1 font-orbitron text-gray extra-small">
+                                    <span>JavaScript</span>
+                                    <span class="neon-purple-text">92%</span>
+                                </div>
+                                <div class="progress cyber-progress bg-slate-800">
+                                    <div class="progress-bar bg-neon-purple" role="progressbar" data-width="92%" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="skill-item mb-3">
+                                <div class="d-flex justify-on-between mb-1 font-orbitron text-gray extra-small">
+                                    <span>HTML5 / CSS3</span>
+                                    <span class="neon-purple-text">95%</span>
+                                </div>
+                                <div class="progress cyber-progress bg-slate-800">
+                                    <div class="progress-bar bg-neon-purple" role="progressbar" data-width="95%" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="skill-item mb-3">
+                                <div class="d-flex justify-on-between mb-1 font-orbitron text-gray extra-small">
+                                    <span>Bootstrap 5</span>
+                                    <span class="neon-purple-text">90%</span>
+                                </div>
+                                <div class="progress cyber-progress bg-slate-800">
+                                    <div class="progress-bar bg-neon-purple" role="progressbar" data-width="90%" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="skill-item">
+                                <div class="d-flex justify-on-between mb-1 font-orbitron text-gray extra-small">
+                                    <span>jQuery</span>
+                                    <span class="neon-purple-text">85%</span>
+                                </div>
+                                <div class="progress cyber-progress bg-slate-800">
+                                    <div class="progress-bar bg-neon-purple" role="progressbar" data-width="85%" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill Category: Artificial Intelligence -->
+                <div class="col-md-6 col-xl-3">
+                    <div class="cyber-card h-100 p-4 hover-lift">
+                        <div class="hud-marker top-left"></div>
+                        <div class="hud-marker top-right"></div>
+                        <div class="hud-marker bottom-left"></div>
+                        <div class="hud-marker bottom-right"></div>
+                        
+                        <div class="skills-card-header d-flex align-items-center gap-3 mb-4">
+                            <div class="icon-circle border border-success text-success">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <h4 class="font-orbitron text-white m-0 small">ARTIFICIAL INTELLIGENCE</h4>
+                        </div>
+                        
+                        <div class="skills-progress-list">
+                            <div class="skill-item mb-3">
+                                <div class="d-flex justify-on-between mb-1 font-orbitron text-gray extra-small">
+                                    <span>Machine Learning</span>
+                                    <span class="neon-green-text">82%</span>
+                                </div>
+                                <div class="progress cyber-progress bg-slate-800">
+                                    <div class="progress-bar bg-neon-green" role="progressbar" data-width="82%" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="skill-item mb-3">
+                                <div class="d-flex justify-on-between mb-1 font-orbitron text-gray extra-small">
+                                    <span>AI Developer Tools</span>
+                                    <span class="neon-green-text">88%</span>
+                                </div>
+                                <div class="progress cyber-progress bg-slate-800">
+                                    <div class="progress-bar bg-neon-green" role="progressbar" data-width="88%" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="skill-item mb-3">
+                                <div class="d-flex justify-on-between mb-1 font-orbitron text-gray extra-small">
+                                    <span>Prompt Engineering</span>
+                                    <span class="neon-green-text">90%</span>
+                                </div>
+                                <div class="progress cyber-progress bg-slate-800">
+                                    <div class="progress-bar bg-neon-green" role="progressbar" data-width="90%" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="skill-item">
+                                <div class="d-flex justify-on-between mb-1 font-orbitron text-gray extra-small">
+                                    <span>AI Integration & Apps</span>
+                                    <span class="neon-green-text">85%</span>
+                                </div>
+                                <div class="progress cyber-progress bg-slate-800">
+                                    <div class="progress-bar bg-neon-green" role="progressbar" data-width="85%" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE SECTION -->
+    <section id="experience" class="section-padding py-6 border-bottom border-dark-slate">
+        <div class="container">
+            <div class="section-header text-center mb-5">
+                <span class="cyber-pre-title font-orbitron text-glow neon-blue-text">// OPERATIONS AND DEPLOYMENTS LOG</span>
+                <h2 class="section-title font-orbitron text-white glitch-title mt-2" data-text="03. FIELD EXPERIENCE">03. FIELD EXPERIENCE</h2>
+                <div class="cyber-divider-line mx-auto"></div>
+            </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="cyber-timeline">
+                        
+                        <!-- Timeline Element: Cybersecurity Trainer - Livewire -->
+                        <div class="timeline-event">
+                            <div class="timeline-icon bg-neon-blue">
+                                <i class="fas fa-chalkboard-user"></i>
+                            </div>
+                            <div class="timeline-content cyber-card p-4">
+                                <div class="hud-marker top-left"></div>
+                                <div class="hud-marker top-right"></div>
+                                <div class="hud-marker bottom-left"></div>
+                                <div class="hud-marker bottom-right"></div>
+                                
+                                <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+                                    <div>
+                                        <h4 class="font-orbitron text-white m-0">CYBERSECURITY TRAINER</h4>
+                                        <h6 class="font-orbitron text-cyan m-0 mt-1"><i class="fas fa-building me-1"></i> LIVEWIRE</h6>
+                                    </div>
+                                    <span class="badge bg-slate-900 border border-info neon-blue-text font-orbitron px-3 py-2 mt-2 mt-sm-0">
+                                        ACTIVE DUTY
+                                    </span>
+                                </div>
+                                
+                                <p class="text-gray mb-3 font-poppins">
+                                    Spearheading technical instruction pipelines in advanced ethical hacking, network analysis, defense paradigms, and secure containerizations. Coordinating live-fire attack exercises to test defensive posture.
+                                </p>
+                                
+                                <div class="responsibilities-list">
+                                    <h6 class="font-orbitron text-white text-uppercase small">// Key Responsibilities:</h6>
+                                    <ul class="font-poppins text-gray custom-bullet-list">
+                                        <li><i class="fas fa-angle-double-right text-cyan me-2"></i> Conduct cyber-security training pipelines focusing on vulnerability frameworks and ethical exploits.</li>
+                                        <li><i class="fas fa-angle-double-right text-cyan me-2"></i> Organize ethical hacking workshops and mock penetration testing campaigns.</li>
+                                        <li><i class="fas fa-angle-double-right text-cyan me-2"></i> Facilitate security architecture setups and network diagnostic labs.</li>
+                                        <li><i class="fas fa-angle-double-right text-cyan me-2"></i> Build hands-on penetration testing labs simulating threat actor actions.</li>
+                                        <li><i class="fas fa-angle-double-right text-cyan me-2"></i> Mentor junior developers and network technicians on OWASP Top 10 vulnerabilities.</li>
+                                        <li><i class="fas fa-angle-double-right text-cyan me-2"></i> Deliver organizational security awareness programs and threat vectors review.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="section-padding py-6 border-bottom border-dark-slate">
+        <div class="container">
+            <div class="section-header text-center mb-5">
+                <span class="cyber-pre-title font-orbitron text-glow neon-purple-text">// REPOSITORIES & DEPLOYED HUD INTEL</span>
+                <h2 class="section-title font-orbitron text-white glitch-title mt-2" data-text="04. PROJECTS RECON">04. PROJECTS RECON</h2>
+                <div class="cyber-divider-line mx-auto"></div>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Project 1: AI-Powered Threat Detection System -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="cyber-card h-100 d-flex flex-column hover-lift">
+                        <div class="hud-marker top-left"></div>
+                        <div class="hud-marker top-right"></div>
+                        <div class="hud-marker bottom-left"></div>
+                        <div class="hud-marker bottom-right"></div>
+                        
+                        <div class="project-img-wrapper position-relative">
+                            <div class="scanner-line"></div>
+                            <div class="project-badge bg-neon-purple">AI & SECURITY</div>
+                            <div class="cyber-mock-img text-center p-5 border-bottom border-secondary-dark">
+                                <i class="fas fa-circle-nodes fa-4x text-glow-purple purple-text"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <h4 class="font-orbitron text-white mt-0 mb-2">AI-Powered Threat Detection</h4>
+                            <p class="font-poppins text-gray small flex-grow-1">
+                                An anomaly detection system using ML algorithms to examine system call logs, packet traces, and flags, identifying potential zero-day exploits in real-time.
+                            </p>
+                            
+                            <div class="project-tags mb-4">
+                                <span class="badge bg-slate-900 border border-slate-700 text-gray small">Python</span>
+                                <span class="badge bg-slate-900 border border-slate-700 text-gray small">TensorFlow</span>
+                                <span class="badge bg-slate-900 border border-slate-700 text-gray small">Scikit-Learn</span>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between mt-auto">
+                                <a href="https://github.com" target="_blank" class="btn btn-cyber-sm-primary"><i class="fab fa-github me-1"></i> CODE</a>
+                                <a href="https://github.com" target="_blank" class="btn btn-cyber-sm-secondary"><i class="fas fa-external-link-alt me-1"></i> DEMO</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: Vulnerability Scanner -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="cyber-card h-100 d-flex flex-column hover-lift">
+                        <div class="hud-marker top-left"></div>
+                        <div class="hud-marker top-right"></div>
+                        <div class="hud-marker bottom-left"></div>
+                        <div class="hud-marker bottom-right"></div>
+                        
+                        <div class="project-img-wrapper position-relative">
+                            <div class="scanner-line"></div>
+                            <div class="project-badge bg-neon-green">CYBERSECURITY</div>
+                            <div class="cyber-mock-img text-center p-5 border-bottom border-secondary-dark">
+                                <i class="fas fa-radar fa-4x text-glow neon-green-text"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <h4 class="font-orbitron text-white mt-0 mb-2">Vulnerability Scanner</h4>
+                            <p class="font-poppins text-gray small flex-grow-1">
+                                An asynchronous web and port security auditing scanner identifying out-of-date assets, SQL Injection entry points, and insecure HTTP response headers.
+                            </p>
+                            
+                            <div class="project-tags mb-4">
+                                <span class="badge bg-slate-900 border border-slate-700 text-gray small">JavaScript</span>
+                                <span class="badge bg-slate-900 border border-slate-700 text-gray small">Node.js</span>
+                                <span class="badge bg-slate-900 border border-slate-700 text-gray small">Nmap API</span>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between mt-auto">
+                                <a href="https://github.com" target="_blank" class="btn btn-cyber-sm-primary"><i class="fab fa-github me-1"></i> CODE</a>
+                                <a href="https://github.com" target="_blank" class="btn btn-cyber-sm-secondary"><i class="fas fa-external-link-alt me-1"></i> DEMO</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3: Secure Authentication Platform -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="cyber-card h-100 d-flex flex-column hover-lift">
+                        <div class="hud-marker top-left"></div>
+                        <div class="hud-marker top-right"></div>
+                        <div class="hud-marker bottom-left"></div>
+                        <div class="hud-marker bottom-right"></div>
+                        
+                        <div class="project-img-wrapper position-relative">
+                            <div class="scanner-line"></div>
+                            <div class="project-badge bg-neon-blue">FULL STACK</div>
+                            <div class="cyber-mock-img text-center p-5 border-bottom border-secondary-dark">
+                                <i class="fas fa-user-lock fa-4x text-glow-blue neon-blue-text"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <h4 class="font-orbitron text-white mt-0 mb-2">Secure Authentication</h4>
+                            <p class="font-poppins text-gray small flex-grow-1">
+                                Custom authentication module featuring JWT, secure session cookies, Argon2 hashing, Multi-Factor Authentication (TOTP), and account lockout logic.
+                            </p>
+                            
+                            <div class="project-tags mb-4">
+                                <span class="badge bg-slate-900 border border-slate-700 text-gray small">React.js</span>
+                                <span class="badge bg-slate-900 border border-slate-700 text-gray small">Express</span>
+                                <span class="badge bg-slate-900 border border-slate-700 text-gray small">Argon2</span>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between mt-auto">
+                                <a href="https://github.com" target="_blank" class="btn btn-cyber-sm-primary"><i class="fab fa-github me-1"></i> CODE</a>
+                                <a href="https://github.com" target="_blank" class="btn btn-cyber-sm-secondary"><i class="fas fa-external-link-alt me-1"></i> DEMO</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4: Cybersecurity LMS -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="cyber-card h-100 d-flex flex-column hover-lift">
+                        <div class="hud-marker top-left"></div>
+                        <div class="hud-marker top-right"></div>
+                        <div class="hud-marker bottom-left"></div>
+                        <div class="hud-marker bottom-right"></div>
+                        
+                        <div class="project-img-wrapper position-relative">
+                            <div class="scanner-line"></div>
+                            <div class="project-badge bg-neon-blue">EDUCATION</div>
+                            <div class="cyber-mock-img text-center p-5 border-bottom border-secondary-dark">
+                                <i class="fas fa-graduation-cap fa-4x text-glow-blue neon-blue-text"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <h4 class="font-orbitron text-white mt-0 mb-2">Cybersecurity LMS</h4>
+                            <p class="font-poppins text-gray small flex-grow-1">
+                                A specialized Learning Management System configured to host cybersecurity labs, track user scores, run capture-the-flag (CTF) objectives, and distribute credentials.
+                            </p>
+                            
+                            <div class="project-tags mb-4">
+                                <span class="badge bg-slate-900 border border-slate-700 text-gray small">MongoDB</span>
+                                <span class="badge bg-slate-900 border border-slate-700 text-gray small">React</span>
+                                <span class="badge bg-slate-900 border border-slate-700 text-gray small">Node.js</span>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between mt-auto">
+                                <a href="https://github.com" target="_blank" class="btn btn-cyber-sm-primary"><i class="fab fa-github me-1"></i> CODE</a>
+                                <a href="https://github.com" target="_blank" class="btn btn-cyber-sm-secondary"><i class="fas fa-external-link-alt me-1"></i> DEMO</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5: MERN Security Dashboard -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="cyber-card h-100 d-flex flex-column hover-lift">
+                        <div class="hud-marker top-left"></div>
+                        <div class="hud-marker top-right"></div>
+                        <div class="hud-marker bottom-left"></div>
+                        <div class="hud-marker bottom-right"></div>
+                        
+                        <div class="project-img-wrapper position-relative">
+                            <div class="scanner-line"></div>
+                            <div class="project-badge bg-neon-green">MONITORING</div>
+                            <div class="cyber-mock-img text-center p-5 border-bottom border-secondary-dark">
+                                <i class="fas fa-desktop-radar fa-4x text-glow neon-green-text"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <h4 class="font-orbitron text-white mt-0 mb-2">MERN Security Dashboard</h4>
+                            <p class="font-poppins text-gray small flex-grow-1">
+                                Full stack server administrator console reporting memory logs, user access streams, active process trees, and threat indices on local networks.
+                            </p>
+                            
+                            <div class="project-tags mb-4">
+                                <span class="badge bg-slate-900 border border-slate-700 text-gray small">React.js</span>
+                                <span class="badge bg-slate-900 border border-slate-700 text-gray small">Chart.js</span>
+                                <span class="badge bg-slate-900 border border-slate-700 text-gray small">WebSockets</span>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between mt-auto">
+                                <a href="https://github.com" target="_blank" class="btn btn-cyber-sm-primary"><i class="fab fa-github me-1"></i> CODE</a>
+                                <a href="https://github.com" target="_blank" class="btn btn-cyber-sm-secondary"><i class="fas fa-external-link-alt me-1"></i> DEMO</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 6: Network Monitoring Tool -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="cyber-card h-100 d-flex flex-column hover-lift">
+                        <div class="hud-marker top-left"></div>
+                        <div class="hud-marker top-right"></div>
+                        <div class="hud-marker bottom-left"></div>
+                        <div class="hud-marker bottom-right"></div>
+                        
+                        <div class="project-img-wrapper position-relative">
+                            <div class="scanner-line"></div>
+                            <div class="project-badge bg-neon-purple">NETWORKING</div>
+                            <div class="cyber-mock-img text-center p-5 border-bottom border-secondary-dark">
+                                <i class="fas fa-network-wired fa-4x text-glow-purple purple-text"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <h4 class="font-orbitron text-white mt-0 mb-2">Network Monitoring Tool</h4>
+                            <p class="font-poppins text-gray small flex-grow-1">
+                                High speed packet parser tracking bandwidth throughput, detecting port mapping attempts, and alerting developers on raw DDoS load signatures.
+                            </p>
+                            
+                            <div class="project-tags mb-4">
+                                <span class="badge bg-slate-900 border border-slate-700 text-gray small">C++</span>
+                                <span class="badge bg-slate-900 border border-slate-700 text-gray small">SocketIO</span>
+                                <span class="badge bg-slate-900 border border-slate-700 text-gray small">HTML/JS</span>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between mt-auto">
+                                <a href="https://github.com" target="_blank" class="btn btn-cyber-sm-primary"><i class="fab fa-github me-1"></i> CODE</a>
+                                <a href="https://github.com" target="_blank" class="btn btn-cyber-sm-secondary"><i class="fas fa-external-link-alt me-1"></i> DEMO</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACHIEVEMENTS SECTION -->
+    <section id="achievements" class="section-padding py-6 border-bottom border-dark-slate">
+        <div class="container">
+            <div class="row g-4 text-center">
+                <!-- Metric 1: Students Trained -->
+                <div class="col-6 col-md-3">
+                    <div class="counter-card cyber-card py-5">
+                        <div class="hud-marker top-left"></div>
+                        <div class="hud-marker top-right"></div>
+                        <div class="hud-marker bottom-left"></div>
+                        <div class="hud-marker bottom-right"></div>
+                        
+                        <div class="counter-icon mb-3">
+                            <i class="fas fa-user-graduate fa-2x text-glow neon-blue-text"></i>
+                        </div>
+                        <h2 class="counter-number font-orbitron text-white text-glow mb-1" data-target="1500">0</h2>
+                        <p class="counter-label font-orbitron text-gray extra-small m-0">STUDENTS TRAINED</p>
+                    </div>
+                </div>
+
+                <!-- Metric 2: Projects Completed -->
+                <div class="col-6 col-md-3">
+                    <div class="counter-card cyber-card py-5">
+                        <div class="hud-marker top-left"></div>
+                        <div class="hud-marker top-right"></div>
+                        <div class="hud-marker bottom-left"></div>
+                        <div class="hud-marker bottom-right"></div>
+                        
+                        <div class="counter-icon mb-3">
+                            <i class="fas fa-check-double fa-2x text-glow neon-green-text"></i>
+                        </div>
+                        <h2 class="counter-number font-orbitron text-white text-glow mb-1" data-target="45">0</h2>
+                        <p class="counter-label font-orbitron text-gray extra-small m-0">PROJECTS COMPLETED</p>
+                    </div>
+                </div>
+
+                <!-- Metric 3: Workshops Conducted -->
+                <div class="col-6 col-md-3">
+                    <div class="counter-card cyber-card py-5">
+                        <div class="hud-marker top-left"></div>
+                        <div class="hud-marker top-right"></div>
+                        <div class="hud-marker bottom-left"></div>
+                        <div class="hud-marker bottom-right"></div>
+                        
+                        <div class="counter-icon mb-3">
+                            <i class="fas fa-calendar-alt fa-2x text-glow purple-text"></i>
+                        </div>
+                        <h2 class="counter-number font-orbitron text-white text-glow mb-1" data-target="80">0</h2>
+                        <p class="counter-label font-orbitron text-gray extra-small m-0">WORKSHOPS CONDUCTED</p>
+                    </div>
+                </div>
+
+                <!-- Metric 4: Security Labs Created -->
+                <div class="col-6 col-md-3">
+                    <div class="counter-card cyber-card py-5">
+                        <div class="hud-marker top-left"></div>
+                        <div class="hud-marker top-right"></div>
+                        <div class="hud-marker bottom-left"></div>
+                        <div class="hud-marker bottom-right"></div>
+                        
+                        <div class="counter-icon mb-3">
+                            <i class="fas fa-server fa-2x text-glow neon-green-text"></i>
+                        </div>
+                        <h2 class="counter-number font-orbitron text-white text-glow mb-1" data-target="120">0</h2>
+                        <p class="counter-label font-orbitron text-gray extra-small m-0">SECURITY LABS CREATED</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="section-padding py-6 border-bottom border-dark-slate">
+        <div class="container">
+            <div class="section-header text-center mb-5">
+                <span class="cyber-pre-title font-orbitron text-glow neon-blue-text">// HANDSHAKE INITIATION PANEL</span>
+                <h2 class="section-title font-orbitron text-white glitch-title mt-2" data-text="05. SECURE CONTACT">05. SECURE CONTACT</h2>
+                <div class="cyber-divider-line mx-auto"></div>
+            </div>
+            
+            <div class="row g-5">
+                <!-- Info cards & Channels -->
+                <div class="col-lg-5">
+                    <div class="cyber-card p-4 h-100">
+                        <div class="hud-marker top-left"></div>
+                        <div class="hud-marker top-right"></div>
+                        <div class="hud-marker bottom-left"></div>
+                        <div class="hud-marker bottom-right"></div>
+                        
+                        <h4 class="font-orbitron text-white mb-4">// ENDPOINT COORDINATES</h4>
+                        
+                        <div class="contact-methods d-flex flex-column gap-4">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="icon-circle border border-cyan text-cyan">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <div class="font-orbitron text-white extra-small">SECURE INBOX</div>
+                                    <a href="mailto:nifas@example.com" class="text-gray text-decoration-none font-poppins">nifas@example.com</a>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="icon-circle border border-success text-success">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div>
+                                    <div class="font-orbitron text-white extra-small">COMMS HOTLINE</div>
+                                    <span class="text-gray font-poppins">+91 98765 43210</span>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="icon-circle border border-purple text-purple">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </div>
+                                <div>
+                                    <div class="font-orbitron text-white extra-small">LINKEDIN BRIDGE</div>
+                                    <a href="https://linkedin.com" target="_blank" class="text-gray text-decoration-none font-poppins">linkedin.com/in/mohamednifas</a>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="icon-circle border border-cyan text-cyan">
+                                    <i class="fab fa-github"></i>
+                                </div>
+                                <div>
+                                    <div class="font-orbitron text-white extra-small">SOURCE REPOSITORY</div>
+                                    <a href="https://github.com" target="_blank" class="text-gray text-decoration-none font-poppins">github.com/mohamednifas</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 border-top border-secondary-dark pt-4 font-monospace extra-small text-secondary-cyan">
+                            <p class="m-0"><i class="fas fa-info-circle me-1"></i> Messages sent via this bridge are scanned for malware hashes. Please send text packets only.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="col-lg-7">
+                    <div class="cyber-card p-4">
+                        <div class="hud-marker top-left"></div>
+                        <div class="hud-marker top-right"></div>
+                        <div class="hud-marker bottom-left"></div>
+                        <div class="hud-marker bottom-right"></div>
+                        
+                        <h4 class="font-orbitron text-white mb-4">// COMMS TRANSMITTER</h4>
+                        
+                        <form id="contactForm" class="cyber-form font-poppins">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="form-group mb-3 position-relative">
+                                        <label for="formName" class="form-label font-orbitron text-white extra-small">SENDER IDENTITY (NAME)</label>
+                                        <input type="text" id="formName" class="form-control cyber-input" placeholder="e.g. Guest Officer" required>
+                                        <span class="focus-border"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group mb-3 position-relative">
+                                        <label for="formEmail" class="form-label font-orbitron text-white extra-small">REPLY-TO ADDRESS (EMAIL)</label>
+                                        <input type="email" id="formEmail" class="form-control cyber-input" placeholder="e.g. officer@agency.gov" required>
+                                        <span class="focus-border"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group mb-3 position-relative">
+                                <label for="formSubject" class="form-label font-orbitron text-white extra-small">TRANSMISSION HEADER (SUBJECT)</label>
+                                <input type="text" id="formSubject" class="form-control cyber-input" placeholder="e.g. Cybersec Training Consultation" required>
+                                <span class="focus-border"></span>
+                            </div>
+
+                            <div class="form-group mb-4 position-relative">
+                                <label for="formMessage" class="form-label font-orbitron text-white extra-small">DATA PAYLOAD (MESSAGE)</label>
+                                <textarea id="formMessage" class="form-control cyber-input" rows="5" placeholder="Encrypt message payload here..." required></textarea>
+                                <span class="focus-border"></span>
+                            </div>
+
+                            <div class="text-end">
+                                <button type="submit" class="btn btn-cyber-primary w-100">
+                                    <span class="btn-text"><i class="fas fa-paper-plane me-2"></i> TRANSMIT PACKET</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-5 font-orbitron text-center bg-dark-slate border-top border-secondary-dark position-relative">
+        <div class="container">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gy-3">
+                <div class="text-start">
+                    <h5 class="text-white m-0">Mohamed Nifas</h5>
+                    <p class="text-gray extra-small m-0 font-poppins mt-1">Cybersecurity Trainer | Ethical Hacker | MERN Developer</p>
+                </div>
+                
+                <div class="footer-socials d-flex gap-3">
+                    <a href="https://linkedin.com" target="_blank" class="social-icon-btn footer-btn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://github.com" target="_blank" class="social-icon-btn footer-btn"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+            
+            <hr class="border-secondary-dark my-4">
+            
+            <div class="d-flex flex-wrap justify-content-between align-items-center extra-small text-gray font-monospace">
+                <span>&copy; 2026 MOHAMED NIFAS. ALL SYSTEM PRIVILEGES GRANTED.</span>
+                <span class="neon-green-text"><i class="fas fa-server me-1"></i> STATUS: SECURE (NODE-001)</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
